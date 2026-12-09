@@ -6,8 +6,8 @@ import {
   Home,
   Info,
   Clock,
-  Zap,
   Podcast,
+  UserPlus,
   Mic,
   Video,
   Image as ImageIcon,
@@ -21,8 +21,8 @@ export const NAV_LINKS = [
   { name: 'Home', href: '#hero', icon: Home },
   { name: 'About', href: '#about', icon: Info },
   { name: 'Timeline', href: '#timeline', icon: Clock },
-  { name: 'Events', href: '#process-card-process-2', icon: Zap },
   { name: 'Voices of Vision', href: '#voices-of-vision', icon: Podcast },
+  { name: 'Join Community', href: '#register', icon: UserPlus },
   { name: 'Speakers', href: '#keynote-speakers', icon: Mic },
   { name: 'Interviews', href: '#interviews', icon: Video },
   { name: 'Gallery', href: '#gallery', icon: ImageIcon },
@@ -171,7 +171,7 @@ export default function Navbar() {
                   key={link.name}
                   href={link.href}
                   onClick={(e) => handleLinkClick(e, link.href)}
-                  className={`relative px-2 xl:px-2.5 2xl:px-3 py-1.5 text-[11px] xl:text-xs 2xl:text-[13px] font-bold tracking-wide transition-all duration-300 whitespace-nowrap rounded-full ${
+                  className={`relative px-2 xl:px-2.5 2xl:px-3 py-1.5 text-[11px] xl:text-xs 2xl:text-[13px] font-bold tracking-wide transition-all duration-300 whitespace-nowrap rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#E8C896] focus-visible:outline-offset-2 ${
                     isActive
                       ? 'text-black font-black bg-gradient-to-r from-[#F5E6C8] via-[#E8C896] to-[#c9a25f] scale-105'
                       : 'text-zinc-200 hover:text-white hover:bg-white/10'

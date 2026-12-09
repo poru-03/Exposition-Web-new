@@ -246,10 +246,16 @@ export default function HeroSection() {
                 fontWeight: 800,
               }}
             >
-              <span className="text-white block" style={{ fontWeight: 800 }}>
+              <span
+                className="block bg-gradient-to-b from-white via-[#F9F4EA] to-[#E6D6BC] bg-clip-text text-transparent drop-shadow-[0_2px_14px_rgba(255,255,255,0.12)]"
+                style={{ fontWeight: 800 }}
+              >
                 Shaping Ideas.
               </span>
-              <span className="hero-heading block mt-1" style={{ fontWeight: 800 }}>
+              <span
+                className="block mt-1 bg-gradient-to-b from-[#EDE2CE] via-[#D8BC8B] to-[#9E723C] bg-clip-text text-transparent drop-shadow-[0_2px_14px_rgba(201,162,95,0.22)]"
+                style={{ fontWeight: 800 }}
+              >
                 Connecting Industry.
               </span>
             </h1>

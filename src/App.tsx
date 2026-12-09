@@ -21,6 +21,7 @@ import CareerFairModal from './components/CareerFairModal';
 import { forceMountSection, scrollToSection } from './lib/sectionNavigation';
 
 const YouTubeChannelSection = lazy(() => import('./sections/YouTubeChannelSection'));
+const CommunitySection = lazy(() => import('./sections/CommunitySection'));
 const KeynoteSpeakersSection = lazy(() => import('./sections/KeynoteSpeakersSection'));
 const InterviewHighlightsSection = lazy(() => import('./sections/InterviewHighlightsSection'));
 const GallerySection = lazy(() => import('./sections/GallerySection'));
@@ -43,6 +44,7 @@ import {
   Clock,
   Zap,
   Podcast,
+  UserPlus,
   Mic,
   Video,
   Image as ImageIcon,
@@ -142,6 +144,7 @@ export default function App() {
     { id: 'timeline', label: 'Timeline', href: '#timeline', icon: Clock },
     { id: 'techevent-hub', label: 'Events', href: '#process-card-process-2', icon: Zap },
     { id: 'voices-of-vision', label: 'Voices of Vision', href: '#voices-of-vision', icon: Podcast },
+    { id: 'register', label: 'Join Community', href: '#register', icon: UserPlus },
     { id: 'keynote-speakers', label: 'Speakers', href: '#keynote-speakers', icon: Mic },
     { id: 'interviews', label: 'Interviews', href: '#interviews', icon: Video },
     { id: 'gallery', label: 'Gallery', href: '#gallery', icon: ImageIcon },
@@ -199,6 +202,9 @@ export default function App() {
           {/* Standalone TechEventHubSection removed temporarily - retained in Timeline */}
           <LazySection id="voices-of-vision" minHeightClassName="min-h-[1308px] md:min-h-[1620px]">
             <YouTubeChannelSection />
+          </LazySection>
+          <LazySection id="register" minHeightClassName="min-h-[1240px] lg:min-h-[960px]">
+            <CommunitySection />
           </LazySection>
           <LazySection id="keynote-speakers" minHeightClassName="min-h-[1378px] md:min-h-[1362px]">
             <KeynoteSpeakersSection />

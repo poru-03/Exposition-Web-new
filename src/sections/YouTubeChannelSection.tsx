@@ -102,12 +102,9 @@ export default function YouTubeChannelSection() {
                   className="w-full h-full object-cover transition-transform duration-500 group-hover/play:scale-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-black/30 group-hover/play:bg-black/35 transition-colors" />
-                <div className="absolute inset-0 flex flex-col items-center justify-center gap-3">
+                <div className="absolute inset-0 flex items-center justify-center">
                   <span className="size-16 sm:size-20 rounded-full bg-red-600/95 group-hover/play:bg-red-600 group-hover/play:scale-110 transition-all duration-300 flex items-center justify-center shadow-[0_0_35px_rgba(220,38,38,0.65)] border border-white/25">
                     <Play className="size-7 sm:size-8 text-white fill-white ml-1" />
-                  </span>
-                  <span className="px-3.5 py-1 rounded-full bg-black/75 border border-[#E8C896]/40 text-[#E8C896] text-[11px] sm:text-xs font-mono uppercase tracking-widest">
-                    Click to Play
                   </span>
                 </div>
                 <div className="absolute bottom-3 right-3 bg-black/85 text-white text-xs font-medium px-2 py-0.5 rounded border border-white/15">

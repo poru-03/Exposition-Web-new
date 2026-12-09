@@ -127,13 +127,11 @@ export default function AboutSection() {
 
                     {/* 2. Frosted Blur Layer & Issue Wordings (Disappears on hover, revealing clean magazine) */}
                     <div className="absolute inset-0 z-20 flex flex-col items-center justify-center p-4 rounded-[inherit] bg-black/25 backdrop-blur-[2px] border border-white/[0.08] transition-all duration-500 ease-out opacity-100 group-hover/book:opacity-0 group-hover/book:pointer-events-none">
-                      {/* Issue Badge & Title */}
-                      <div className="flex flex-col items-center gap-2 text-center transform transition-all duration-500 ease-out group-hover/book:scale-90 group-hover/book:translate-y-2">
-                        <div className="px-3.5 py-1.5 rounded-full bg-black/60 border border-[#E8C896]/50 shadow-[0_4px_16px_rgba(0,0,0,0.8)] backdrop-blur-sm">
-                          <span className="text-xs sm:text-sm font-extrabold uppercase tracking-widest text-[#E8C896] drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)]">
-                            {mag.issueLabel}
-                          </span>
-                        </div>
+                      {/* Issue Label & Year */}
+                      <div className="flex flex-col items-center gap-1.5 text-center transform transition-all duration-500 ease-out group-hover/book:scale-90 group-hover/book:translate-y-2">
+                        <span className="text-sm sm:text-base font-extrabold uppercase tracking-widest text-[#E8C896] drop-shadow-[0_2px_6px_rgba(0,0,0,0.95)]">
+                          {mag.issueLabel}
+                        </span>
                         <span className="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-white drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)]">
                           {mag.year} Edition
                         </span>
