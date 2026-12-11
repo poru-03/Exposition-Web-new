@@ -11,7 +11,7 @@ const SESSION_STORAGE_KEY = 'expo_career_fair_popup_seen_v1';
 const OPEN_DELAY_MS = 1200;
 
 const CAREER_FAIR_FACTS = [
-  { label: 'DATE', value: '11 January 2027' },
+  { label: 'DATE', value: '25 January 2027' },
   { label: 'VENUE', value: 'University of Kelaniya' },
   { label: 'FORMAT', value: 'Walk-in Interviews' },
 ] as const;
