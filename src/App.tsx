@@ -59,7 +59,12 @@ export default function App() {
   const [currentPath, setCurrentPath] = useState(
     typeof window !== 'undefined' ? window.location.pathname : '/'
   );
-  const [isSiteLoaded, setIsSiteLoaded] = useState(false);
+  const isTechHubRegisterRoute =
+    (currentPath.replace(/\/+$/, '') || '/') === '/techhub_register';
+  const [isSiteLoaded, setIsSiteLoaded] = useState(() => {
+    if (typeof window === 'undefined') return false;
+    return (window.location.pathname.replace(/\/+$/, '') || '/') === '/techhub_register';
+  });
 
   useEffect(() => {
     const handleLocationChange = () => {
@@ -73,8 +78,16 @@ export default function App() {
   useEffect(() => {
     if (currentPath.startsWith('/magazine-reader')) return;
 
-    // Ensure site starts at #hero or scrolls cleanly to initial #hash target (e.g. /#about)
-    if (!window.location.hash) {
+    // Ensure site starts at #hero or scrolls cleanly to initial #hash target (e.g. /#about) or /techhub_register
+    if (isTechHubRegisterRoute) {
+      forceMountSection('register');
+      window.requestAnimationFrame(() => {
+        const target = document.getElementById('register');
+        if (target) {
+          target.scrollIntoView({ behavior: 'instant' as ScrollBehavior, block: 'start' });
+        }
+      });
+    } else if (!window.location.hash) {
       window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
     } else {
       const hashId = decodeURIComponent(window.location.hash.slice(1));
@@ -203,8 +216,8 @@ export default function App() {
           <LazySection id="voices-of-vision" minHeightClassName="min-h-[1308px] md:min-h-[1620px]">
             <YouTubeChannelSection />
           </LazySection>
-          <LazySection id="register" minHeightClassName="min-h-[1240px] lg:min-h-[960px]">
-            <CommunitySection />
+          <LazySection id="register" minHeightClassName="min-h-[480px] md:min-h-[520px]">
+            <CommunitySection defaultOpen={isTechHubRegisterRoute} />
           </LazySection>
           <LazySection id="keynote-speakers" minHeightClassName="min-h-[1378px] md:min-h-[1362px]">
             <KeynoteSpeakersSection />
@@ -238,8 +251,8 @@ export default function App() {
       {/* Mobile Floating Bottom Nav Bar */}
       <MobileNav items={mobileNavItems} />
 
-      {/* Career Fair Registration Coming Soon Notice */}
-      <CareerFairModal />
+      {/* Career Fair Pre-Registration Popup Notice */}
+      {!isTechHubRegisterRoute && <CareerFairModal />}
     </main>
   );
 }

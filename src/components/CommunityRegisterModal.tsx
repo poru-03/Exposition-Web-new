@@ -150,11 +150,11 @@ export default function CommunityRegisterModal({
       nextErrors.type = 'Please select an event type.';
     }
     if (!values.coordinator.trim()) {
-      nextErrors.coordinator = 'Coordinator name is required.';
+      nextErrors.coordinator = 'Representer name is required.';
     }
     const strippedPhone = values.phone.replace(/[\s-]+/g, '').trim();
     if (!strippedPhone) {
-      nextErrors.phone = 'Coordinator WhatsApp number is required.';
+      nextErrors.phone = 'Representer WhatsApp number is required.';
     } else if (!PHONE_REGEX.test(strippedPhone)) {
       nextErrors.phone = 'Enter a valid WhatsApp number with country code (9–15 digits).';
     }
@@ -317,7 +317,7 @@ export default function CommunityRegisterModal({
                     id="community-modal-subtitle"
                     className="mt-2 text-sm text-zinc-300/85 leading-relaxed"
                   >
-                    Register your event and its coordinator, then join our community.
+                    Register your event and its representer, then join our community.
                   </p>
                 </div>
 
@@ -438,13 +438,13 @@ export default function CommunityRegisterModal({
                     )}
                   </div>
 
-                  {/* 4. Coordinator Name */}
+                  {/* 4. Representer Name */}
                   <div>
                     <label
                       htmlFor="community-coordinator"
                       className="block text-xs font-semibold uppercase tracking-wider text-zinc-200 mb-1.5"
                     >
-                      Coordinator name <span className="text-[#E8C896]">*</span>
+                      Representer name <span className="text-[#E8C896]">*</span>
                     </label>
                     <input
                       id="community-coordinator"
@@ -454,7 +454,7 @@ export default function CommunityRegisterModal({
                       autoComplete="name"
                       value={fields.coordinator}
                       onChange={(e) => handleFieldChange('coordinator', e.target.value)}
-                      placeholder="Full name of event coordinator"
+                      placeholder="Full name of event representer"
                       aria-invalid={Boolean(errors.coordinator)}
                       aria-describedby={
                         errors.coordinator ? 'community-coordinator-error' : undefined
@@ -476,13 +476,13 @@ export default function CommunityRegisterModal({
                     )}
                   </div>
 
-                  {/* 5. Coordinator WhatsApp Number */}
+                  {/* 5. Representer WhatsApp Number */}
                   <div>
                     <label
                       htmlFor="community-phone"
                       className="block text-xs font-semibold uppercase tracking-wider text-zinc-200 mb-1.5"
                     >
-                      Coordinator WhatsApp number <span className="text-[#E8C896]">*</span>
+                      Representer WhatsApp number <span className="text-[#E8C896]">*</span>
                     </label>
                     <input
                       id="community-phone"

@@ -1,11 +1,31 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import ScrollReveal from '../components/ScrollReveal';
 import CommunityRegisterModal from '../components/CommunityRegisterModal';
 
-export default function CommunitySection() {
-  const [isModalOpen, setIsModalOpen] = useState(false);
+export interface CommunitySectionProps {
+  defaultOpen?: boolean;
+}
+
+export default function CommunitySection({ defaultOpen = false }: CommunitySectionProps) {
+  const [isModalOpen, setIsModalOpen] = useState(defaultOpen);
   const triggerBtnRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (defaultOpen) {
+      setIsModalOpen(true);
+    }
+  }, [defaultOpen]);
+
+  const handleClose = () => {
+    setIsModalOpen(false);
+    if (
+      typeof window !== 'undefined' &&
+      window.location.pathname.replace(/\/+$/, '') === '/techhub_register'
+    ) {
+      window.history.replaceState(null, '', '/#register');
+    }
+  };
 
   return (
     <section
@@ -61,7 +81,7 @@ export default function CommunitySection() {
 
       <CommunityRegisterModal
         isOpen={isModalOpen}
-        onClose={() => setIsModalOpen(false)}
+        onClose={handleClose}
         triggerRef={triggerBtnRef}
       />
     </section>

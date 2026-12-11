@@ -11,7 +11,7 @@ import {
   Bell,
 } from "lucide-react"
 import Loader from "@/components/ui/loader-15"
-import { handleCareerFairRegisterClick } from "@/data/links"
+import { CAREER_FAIR_REGISTRATION_URL } from "@/data/links"
 
 export function DemoOne() {
   return <Loader />
@@ -270,14 +270,15 @@ function ProcessCardItem({
                   </div>
                 </div>
 
-                <button
-                  type="button"
-                  onClick={handleCareerFairRegisterClick}
+                <a
+                  href={CAREER_FAIR_REGISTRATION_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="flex items-center gap-1 sm:gap-1.5 bg-gradient-to-r from-[#B8894F] to-[#E8C896] hover:brightness-110 active:scale-95 transition-all text-black text-[0.6rem] sm:text-xs font-extrabold uppercase tracking-wider px-2.5 sm:px-4 py-1 sm:py-2 rounded-full shadow-md shrink-0 cursor-pointer"
                 >
                   <span>Register Now</span>
                   <ArrowRight className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
-                </button>
+                </a>
               </div>
             )}
 
