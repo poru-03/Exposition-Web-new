@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import { scrollToSection } from '../lib/sectionNavigation';
-import { handleCareerFairRegisterClick } from '../data/links';
+import { CAREER_FAIR_REGISTRATION_URL } from '../data/links';
 import {
   Home,
   Info,
@@ -181,13 +181,14 @@ export default function Navbar() {
                 </a>
               );
             })}
-            <button
-              type="button"
-              onClick={handleCareerFairRegisterClick}
+            <a
+              href={CAREER_FAIR_REGISTRATION_URL}
+              target="_blank"
+              rel="noopener noreferrer"
               className="ml-1 shrink-0 px-3 xl:px-3.5 py-1.5 text-[11px] xl:text-xs font-extrabold tracking-wide whitespace-nowrap rounded-full text-black bg-gradient-to-r from-[#F5E6C8] via-[#E8C896] to-[#c9a25f] shadow-[0_0_16px_rgba(232,200,150,0.35)] hover:brightness-110 active:scale-95 transition-all duration-300 cursor-pointer"
             >
               Register for Career Fair
-            </button>
+            </a>
           </div>
         </nav>
       </motion.header>

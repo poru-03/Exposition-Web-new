@@ -251,8 +251,8 @@ export default function App() {
       {/* Mobile Floating Bottom Nav Bar */}
       <MobileNav items={mobileNavItems} />
 
-      {/* Career Fair Registration Coming Soon Notice */}
-      <CareerFairModal />
+      {/* Career Fair Pre-Registration Popup Notice */}
+      {!isTechHubRegisterRoute && <CareerFairModal />}
     </main>
   );
 }

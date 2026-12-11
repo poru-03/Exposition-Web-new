@@ -20,7 +20,7 @@ import {
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { scrollToSection } from '@/lib/sectionNavigation';
-import { handleCareerFairRegisterClick } from '@/data/links';
+import { CAREER_FAIR_REGISTRATION_URL } from '@/data/links';
 
 export interface NavItem {
   id: string;
@@ -256,19 +256,18 @@ export function MobileNav({
                     </button>
                   );
                 })}
-                <button
-                  type="button"
-                  onClick={() => {
-                    setIsExpanded(false);
-                    handleCareerFairRegisterClick();
-                  }}
+                <a
+                  href={CAREER_FAIR_REGISTRATION_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setIsExpanded(false)}
                   className="mt-0.5 flex flex-col items-center justify-center px-1 py-1.5 rounded-xl transition-all duration-300 w-14 cursor-pointer active:scale-95 shrink-0 bg-gradient-to-b from-[#F5E6C8] via-[#E8C896] to-[#c9a25f] text-black font-black shadow-[0_0_12px_rgba(232,200,150,0.45)]"
                 >
                   <Briefcase className="w-3.5 h-3.5 stroke-[2.4] shrink-0" />
                   <span className="text-[6.5px] font-black uppercase tracking-tighter leading-[1.1] mt-1 text-center break-words max-w-full">
                     Register for Career Fair
                   </span>
-                </button>
+                </a>
               </motion.div>
             )}
           </AnimatePresence>
