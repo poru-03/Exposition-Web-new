@@ -67,29 +67,29 @@ export const PROCESS_PHASES: PhaseItem[] = [
     id: "process-3",
     number: "03",
     title: "Industrial Forum",
-    subtitle: "14 January 2027 thought leadership event",
+    subtitle: "29 January 2027 thought leadership event",
     description:
-      "Scheduled for 14 January 2027, the Industrial Forum is a thought leadership event bringing together industry experts, academics, and students. The forum focuses on insightful conversations and real perspectives that equip the next generation of graduates for an evolving future.",
+      "Scheduled for 29 January 2027, the Industrial Forum is a thought leadership event bringing together industry experts, academics, and students. The forum focuses on insightful conversations and real perspectives that equip the next generation of graduates for an evolving future.",
     image: "/resources/magazine/forum.webp",
     fallbackImage: "/resources/magazine/forum.png",
     imageWidth: 800,
     imageHeight: 450,
     icon: Users,
-    deliverables: ["14 January 2027", "Expert Dialogue", "Industry Perspectives"],
+    deliverables: ["29 January 2027", "Expert Dialogue", "Industry Perspectives"],
   },
   {
     id: "process-4",
     number: "04",
     title: "Exposition Career Fair",
-    subtitle: "11 January 2027 recruitment event",
+    subtitle: "25 January 2027 recruitment event",
     description:
-      "The Exposition Career Fair is scheduled for 11 January 2027 at the University of Kelaniya. This event connects undergraduates and fresh graduates with career opportunities across diverse fields. Planned offerings include walk-in interviews and direct networking with leading multinational companies looking to recruit university talent.",
+      "The Exposition Career Fair is scheduled for 25 January 2027 at the University of Kelaniya. This event connects undergraduates and fresh graduates with career opportunities across diverse fields. Planned offerings include walk-in interviews and direct networking with leading multinational companies looking to recruit university talent.",
     image: "/resources/career-fair-interviews.webp",
     fallbackImage: "/resources/career-fair-interviews.jpg",
     imageWidth: 800,
     imageHeight: 533,
     icon: Briefcase,
-    deliverables: ["Walk-in Interviews", "Multinational Companies", "11 January 2027"],
+    deliverables: ["Walk-in Interviews", "Multinational Companies", "25 January 2027"],
   },
   {
     id: "process-5",
@@ -109,15 +109,15 @@ export const PROCESS_PHASES: PhaseItem[] = [
     id: "process-6",
     number: "06",
     title: "Exposition Magazine Launch",
-    subtitle: "Official Issue 22 Unveiling",
+    subtitle: "29 January 2027 Issue 22 Unveiling",
     description:
-      "The closing event of Industrial Week and the official launch of Exposition Issue 22.",
+      "Scheduled for 29 January 2027, the closing event of Industrial Week and the official launch of Exposition Issue 22.",
     image: "/resources/magazine-launch.webp",
     fallbackImage: "/resources/magazine-launch.jpg",
     imageWidth: 800,
     imageHeight: 533,
     icon: Zap,
-    deliverables: ["Issue 22 Launch", "Closing Ceremony", "Grand Unveiling"],
+    deliverables: ["29 January 2027", "Issue 22 Launch", "Closing Ceremony"],
   },
 ]
 
@@ -265,7 +265,7 @@ function ProcessCardItem({
                       Exposition Career Fair
                     </span>
                     <span className="text-[0.58rem] sm:text-[0.65rem] font-medium text-neutral-500 truncate">
-                      11 January 2027 • Open
+                      25 January 2027 • Open
                     </span>
                   </div>
                 </div>
