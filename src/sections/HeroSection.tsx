@@ -366,6 +366,7 @@ export default function HeroSection() {
             </button>
 
             <a
+              id="register-for-career-fair"
               href={CAREER_FAIR_REGISTRATION_URL}
               target="_blank"
               rel="noopener noreferrer"

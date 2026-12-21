@@ -10,7 +10,7 @@ export interface LazySectionProps {
 
 function MountedNotifier({ id, children }: { id: string; children: ReactNode }) {
   useEffect(() => {
-    notifyLayoutChange(id);
+    notifyLayoutChange();
   }, [id]);
 
   return <>{children}</>;

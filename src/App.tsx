@@ -18,7 +18,7 @@ import StatsSection from './sections/StatsSection';
 import TimelineSection from './sections/TimelineSection';
 import LazySection from './components/LazySection';
 import CareerFairModal from './components/CareerFairModal';
-import { forceMountSection, scrollToSection } from './lib/sectionNavigation';
+import { scrollToSection } from './lib/sectionNavigation';
 
 const YouTubeChannelSection = lazy(() => import('./sections/YouTubeChannelSection'));
 const CommunitySection = lazy(() => import('./sections/CommunitySection'));
@@ -80,32 +80,15 @@ export default function App() {
 
     // Ensure site starts at #hero or scrolls cleanly to initial #hash target (e.g. /#about) or /techhub_register
     if (isTechHubRegisterRoute) {
-      forceMountSection('register');
-      window.requestAnimationFrame(() => {
-        const target = document.getElementById('register');
-        if (target) {
-          target.scrollIntoView({ behavior: 'instant' as ScrollBehavior, block: 'start' });
-        }
-      });
+      scrollToSection('tech-hub', 0, false);
     } else if (!window.location.hash) {
       window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
     } else {
-      const hashId = decodeURIComponent(window.location.hash.slice(1));
-      if (hashId) {
-        forceMountSection(hashId);
-        window.requestAnimationFrame(() => {
-          const target = document.getElementById(hashId);
-          if (target) {
-            target.scrollIntoView({ behavior: 'instant' as ScrollBehavior, block: 'start' });
-          }
-        });
-      }
+      scrollToSection(window.location.hash, 0, false);
     }
 
     const handleHashChange = () => {
-      if (!window.location.hash) return;
-      const hashId = decodeURIComponent(window.location.hash.slice(1));
-      if (hashId) scrollToSection(hashId);
+      scrollToSection(window.location.hash, 0, false);
     };
     window.addEventListener('hashchange', handleHashChange);
 
@@ -157,7 +140,7 @@ export default function App() {
     { id: 'timeline', label: 'Timeline', href: '#timeline', icon: Clock },
     { id: 'techevent-hub', label: 'Events', href: '#process-card-process-2', icon: Zap },
     { id: 'voices-of-vision', label: 'Voices of Vision', href: '#voices-of-vision', icon: Podcast },
-    { id: 'register', label: 'Join Community', href: '#register', icon: UserPlus },
+    { id: 'tech-hub', label: 'Tech Hub', href: '#tech-hub', icon: UserPlus },
     { id: 'keynote-speakers', label: 'Speakers', href: '#keynote-speakers', icon: Mic },
     { id: 'interviews', label: 'Interviews', href: '#interviews', icon: Video },
     { id: 'gallery', label: 'Gallery', href: '#gallery', icon: ImageIcon },
@@ -216,7 +199,7 @@ export default function App() {
           <LazySection id="voices-of-vision" minHeightClassName="min-h-[1308px] md:min-h-[1620px]">
             <YouTubeChannelSection />
           </LazySection>
-          <LazySection id="register" minHeightClassName="min-h-[480px] md:min-h-[520px]">
+          <LazySection id="tech-hub" minHeightClassName="min-h-[480px] md:min-h-[520px]">
             <CommunitySection defaultOpen={isTechHubRegisterRoute} />
           </LazySection>
           <LazySection id="keynote-speakers" minHeightClassName="min-h-[1378px] md:min-h-[1362px]">

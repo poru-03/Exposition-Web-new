@@ -7,7 +7,7 @@ if (typeof window !== 'undefined') {
 
 const mountRegistry = new Map<string, () => void>();
 const pendingForceIds = new Set<string>();
-let activeNavigationTarget: { id: string; expiresAt: number } | null = null;
+let activeNavigationTarget: { id: string; expiresAt: number; immediate: boolean } | null = null;
 let layoutRaf: number | null = null;
 
 export function registerLazySection(id: string, mountFn: () => void): () => void {
@@ -24,7 +24,7 @@ export function registerLazySection(id: string, mountFn: () => void): () => void
 }
 
 export function forceMountSection(id: string): void {
-  const cleanId = id.replace(/^#/, '');
+  const cleanId = resolveSectionId(id);
   if (!cleanId) return;
   const mountFn = mountRegistry.get(cleanId);
   if (mountFn) {
@@ -34,7 +34,12 @@ export function forceMountSection(id: string): void {
   }
 }
 
-export function notifyLayoutChange(mountedId?: string): void {
+export function resolveSectionId(hrefOrId: string): string {
+  const id = hrefOrId.replace(/^#/, '');
+  return id === 'register' ? 'tech-hub' : id;
+}
+
+export function notifyLayoutChange(): void {
   if (typeof window === 'undefined') return;
 
   if (layoutRaf === null) {
@@ -49,25 +54,25 @@ export function notifyLayoutChange(mountedId?: string): void {
     activeNavigationTarget &&
     Date.now() < activeNavigationTarget.expiresAt
   ) {
-    const targetId = activeNavigationTarget.id;
-    if (mountedId === targetId) {
-      activeNavigationTarget = null;
-    }
+    const { id: targetId, immediate } = activeNavigationTarget;
     window.requestAnimationFrame(() => {
       const el = document.getElementById(targetId);
       if (!el) return;
       if (window.__lenis) {
-        window.__lenis.scrollTo(el, { offset: 0, duration: 0.6 });
+        window.__lenis.scrollTo(el, { immediate, duration: 0.6 });
       } else {
-        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        el.scrollIntoView({ behavior: immediate ? 'instant' : 'smooth', block: 'start' });
       }
     });
   }
 }
 
-export function scrollToSection(hrefOrId: string, duration = 1.2): void {
+export function scrollToSection(hrefOrId: string, duration = 1.2, updateHash = true): void {
   if (typeof window === 'undefined') return;
-  const id = hrefOrId.replace(/^#/, '');
+  const id = resolveSectionId(hrefOrId);
+  if (updateHash && id && window.location.hash !== `#${id}`) {
+    window.history.pushState(null, '', `#${id}`);
+  }
 
   if (!id || id === 'hero') {
     activeNavigationTarget = null;
@@ -80,15 +85,17 @@ export function scrollToSection(hrefOrId: string, duration = 1.2): void {
   }
 
   forceMountSection(id);
-  activeNavigationTarget = { id, expiresAt: Date.now() + 2500 };
+  // Native smooth scrolling can be interrupted by sections mounting on touch devices.
+  const immediate = duration === 0 || window.matchMedia('(pointer: coarse)').matches;
+  activeNavigationTarget = { id, expiresAt: Date.now() + 2500, immediate };
 
   window.requestAnimationFrame(() => {
     const el = document.getElementById(id);
     if (!el) return;
     if (window.__lenis) {
-      window.__lenis.scrollTo(el, { offset: 0, duration });
+      window.__lenis.scrollTo(el, { immediate, duration });
     } else {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      el.scrollIntoView({ behavior: immediate ? 'instant' : 'smooth', block: 'start' });
     }
   });
 }
