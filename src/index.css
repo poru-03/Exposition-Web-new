@@ -133,7 +133,18 @@ body,
   background: #0c0c0c;
 }
 
-#register {
+#about,
+#timeline,
+#voices-of-vision,
+#tech-hub,
+#keynote-speakers,
+#interviews,
+#gallery,
+#reviews,
+#partners,
+#team,
+#faq,
+#register-for-career-fair {
   scroll-margin-top: 96px;
 }
 

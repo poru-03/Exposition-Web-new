@@ -22,7 +22,7 @@ export const NAV_LINKS = [
   { name: 'About', href: '#about', icon: Info },
   { name: 'Timeline', href: '#timeline', icon: Clock },
   { name: 'Voices of Vision', href: '#voices-of-vision', icon: Podcast },
-  { name: 'Join Community', href: '#register', icon: UserPlus },
+  { name: 'Tech Hub', href: '#tech-hub', icon: UserPlus },
   { name: 'Speakers', href: '#keynote-speakers', icon: Mic },
   { name: 'Interviews', href: '#interviews', icon: Video },
   { name: 'Gallery', href: '#gallery', icon: ImageIcon },
