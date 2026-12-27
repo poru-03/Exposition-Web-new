@@ -19,7 +19,7 @@ import TimelineSection from './sections/TimelineSection';
 import LazySection from './components/LazySection';
 import CareerFairModal from './components/CareerFairModal';
 import { SnowOverlay } from './components/ui/snow-effect-hero-section';
-import { forceMountSection, scrollToSection } from './lib/sectionNavigation';
+import { scrollToSection } from './lib/sectionNavigation';
 
 const YouTubeChannelSection = lazy(() => import('./sections/YouTubeChannelSection'));
 const TechHubSection = lazy(() => import('./sections/TechHubSection'));
@@ -80,44 +80,16 @@ export default function App() {
     if (currentPath.startsWith('/magazine-reader')) return;
 
     // Ensure site starts at #hero or scrolls cleanly to initial #hash target (e.g. /#about) or /techhub_register
-    const scrollToTargetAfterMount = (targetId: string) => {
-      const attemptScroll = () => {
-        const target = document.getElementById(targetId);
-        if (!target) return false;
-        target.scrollIntoView({ behavior: 'instant' as ScrollBehavior, block: 'start' });
-        return true;
-      };
-
-      window.requestAnimationFrame(() => {
-        if (!attemptScroll()) {
-          const onLayout = () => {
-            if (attemptScroll()) {
-              window.removeEventListener('expo:layout-change', onLayout);
-            }
-          };
-          window.addEventListener('expo:layout-change', onLayout);
-        }
-      });
-    };
-
     if (isTechHubRegisterRoute) {
-      forceMountSection('tech-hub');
-      scrollToTargetAfterMount('register');
+      scrollToSection('tech-hub', 0, false);
     } else if (!window.location.hash) {
       window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
     } else {
-      const hashId = decodeURIComponent(window.location.hash.slice(1));
-      if (hashId) {
-        forceMountSection(hashId === 'register' ? 'tech-hub' : hashId);
-        scrollToTargetAfterMount(hashId);
-      }
+      scrollToSection(window.location.hash, 0, false);
     }
 
     const handleHashChange = () => {
-      if (!window.location.hash) return;
-      const hashId = decodeURIComponent(window.location.hash.slice(1));
-      if (hashId === 'register') forceMountSection('tech-hub');
-      if (hashId) scrollToSection(hashId);
+      scrollToSection(window.location.hash, 0, false);
     };
     window.addEventListener('hashchange', handleHashChange);
 

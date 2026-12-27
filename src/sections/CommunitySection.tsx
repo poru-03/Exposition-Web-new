@@ -27,7 +27,7 @@ export default function CommunitySection({
       typeof window !== 'undefined' &&
       window.location.pathname.replace(/\/+$/, '') === '/techhub_register'
     ) {
-      window.history.replaceState(null, '', '/#register');
+      window.history.replaceState(null, '', '/#tech-hub');
     }
   };
 
@@ -134,7 +134,7 @@ export default function CommunitySection({
 
   return (
     <section
-      id="register"
+      id="tech-hub"
       aria-labelledby="community-heading"
       className="relative z-10 w-full bg-[#0C0C0C] border-t border-white/5 px-[5%] py-20 sm:py-24 md:py-28 overflow-x-clip scroll-mt-24"
     >
