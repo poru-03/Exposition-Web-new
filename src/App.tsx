@@ -18,10 +18,11 @@ import StatsSection from './sections/StatsSection';
 import TimelineSection from './sections/TimelineSection';
 import LazySection from './components/LazySection';
 import CareerFairModal from './components/CareerFairModal';
+import { SnowOverlay } from './components/ui/snow-effect-hero-section';
 import { scrollToSection } from './lib/sectionNavigation';
 
 const YouTubeChannelSection = lazy(() => import('./sections/YouTubeChannelSection'));
-const CommunitySection = lazy(() => import('./sections/CommunitySection'));
+const TechHubSection = lazy(() => import('./sections/TechHubSection'));
 const KeynoteSpeakersSection = lazy(() => import('./sections/KeynoteSpeakersSection'));
 const InterviewHighlightsSection = lazy(() => import('./sections/InterviewHighlightsSection'));
 const GallerySection = lazy(() => import('./sections/GallerySection'));
@@ -177,6 +178,7 @@ export default function App() {
       <ScrollProgressBar />
       <Navbar />
       <BackgroundFaceParallax />
+      <SnowOverlay />
 
       {/* Foreground Content Stack */}
       <div className="relative z-10 w-full">
@@ -199,8 +201,8 @@ export default function App() {
           <LazySection id="voices-of-vision" minHeightClassName="min-h-[1308px] md:min-h-[1620px]">
             <YouTubeChannelSection />
           </LazySection>
-          <LazySection id="tech-hub" minHeightClassName="min-h-[480px] md:min-h-[520px]">
-            <CommunitySection defaultOpen={isTechHubRegisterRoute} />
+          <LazySection id="tech-hub" minHeightClassName="min-h-[760px] md:min-h-[820px]">
+            <TechHubSection defaultOpenCommunity={isTechHubRegisterRoute} />
           </LazySection>
           <LazySection id="keynote-speakers" minHeightClassName="min-h-[1378px] md:min-h-[1362px]">
             <KeynoteSpeakersSection />
