@@ -11,7 +11,7 @@ import {
   Bell,
 } from "lucide-react"
 import Loader from "@/components/ui/loader-15"
-import { CAREER_FAIR_REGISTRATION_URL } from "@/data/links"
+import { CAREER_FAIR_REGISTRATION_URL, TECH_HUB_PORTAL_URL } from "@/data/links"
 
 export function DemoOne() {
   return <Loader />
@@ -61,7 +61,6 @@ export const PROCESS_PHASES: PhaseItem[] = [
     imageHeight: 450,
     icon: Globe,
     deliverables: ["Hackathons", "Robotics Competitions", "Innovation Challenges"],
-    isComingSoon: true,
   },
   {
     id: "process-3",
@@ -253,6 +252,36 @@ function ProcessCardItem({
               </div>
             )}
 
+            {/* Tech Hub Live Portal CTA Bar */}
+            {phase.id === "process-2" && (
+              <div className="flex items-center justify-between gap-2 sm:gap-3 bg-white rounded-xl sm:rounded-full px-2.5 sm:px-4 py-1.5 sm:py-2 text-black shadow-[0_10px_25px_rgba(0,0,0,0.5)] border border-neutral-200 max-w-lg">
+                <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+                  <div className="relative size-7 sm:size-10 rounded-full border-2 border-[#B8894F] bg-neutral-900 flex items-center justify-center shrink-0">
+                    <Globe className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#E8C896]" />
+                  </div>
+                  <div className="flex flex-col min-w-0 leading-tight">
+                    <span className="text-[0.65rem] sm:text-sm font-extrabold uppercase tracking-tight text-neutral-900 truncate">
+                      Tech Hub by Exposition
+                    </span>
+                    <span className="text-[0.58rem] sm:text-[0.65rem] font-medium text-neutral-500 truncate">
+                      University Tech Network • Live
+                    </span>
+                  </div>
+                </div>
+
+                <a
+                  href={TECH_HUB_PORTAL_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Visit Tech Hub portal (opens in a new tab)"
+                  className="flex items-center gap-1 sm:gap-1.5 bg-gradient-to-r from-[#B8894F] to-[#E8C896] hover:brightness-110 active:scale-95 transition-all text-black text-[0.6rem] sm:text-xs font-extrabold uppercase tracking-wider px-2.5 sm:px-4 py-1 sm:py-2 rounded-full shadow-md shrink-0 cursor-pointer"
+                >
+                  <span>Visit Tech Hub</span>
+                  <ArrowRight className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
+                </a>
+              </div>
+            )}
+
             {/* Registration CTA Bar for Exposition Career Fair */}
             {phase.id === "process-4" && (
               <div className="flex items-center justify-between gap-2 sm:gap-3 bg-white rounded-xl sm:rounded-full px-2.5 sm:px-4 py-1.5 sm:py-2 text-black shadow-[0_10px_25px_rgba(0,0,0,0.5)] border border-neutral-200 max-w-lg">
@@ -314,12 +343,10 @@ function ProcessCardItem({
                   className={`w-full h-full ${
                     phase.id === "process-1" || phase.image.includes("podcast") || phase.image.includes("logo")
                       ? "object-contain p-2 sm:p-4"
-                      : phase.id === "process-4"
+                      : phase.id === "process-2" || phase.id === "process-4" || phase.id === "process-6"
                       ? "object-cover object-[center_22%]"
                       : phase.id === "process-5"
                       ? "object-cover object-[center_80%]"
-                      : phase.id === "process-6"
-                      ? "object-cover object-[center_22%]"
                       : "object-cover"
                   } transition-transform duration-500 group-hover:scale-105`}
                   loading="lazy"
